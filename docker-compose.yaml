@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  redirect-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"  # Маппинг порта: хост:контейнер
+    restart: unless-stopped
+    environment:
+      - REDIRECT_URL=https://t.me/croco3D
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    volumes:
+      - ./logs:/app/logs
